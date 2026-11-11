@@ -7,6 +7,11 @@ module.exports = {
         use: "ts-loader",
         exclude: /node_modules/,
       },
+      {
+        // The compiled theme is embedded as a string, byte for byte.
+        test: /\.css$/,
+        type: "asset/source",
+      },
     ],
   },
   resolve: {

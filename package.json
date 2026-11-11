@@ -2,25 +2,27 @@
   "name": "blueprint",
   "version": "1.0.0",
   "description": "Beautiful light and dark theme for Roam Research based on blueprint.js",
-  "main": "src/index.ts",
+  "main": "extension.js",
   "scripts": {
     "build": "webpack",
     "watch": "webpack --watch",
     "start": "webpack --watch",
-    "add_css": "sh add_css.sh"
+    "test": "vitest run",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p test/tsconfig.json"
   },
   "license": "MIT",
   "devDependencies": {
-    "@types/react-color": "^3.0.13",
-    "react-color": "^2.19.3",
-    "roamjs-scripts": "^0.27.1",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.6",
+    "eslint": "^10.14.0",
+    "globals": "^17.14.0",
+    "jsdom": "^31.0.0",
     "ts-loader": "^9.6.2",
     "typescript": "^6.0.3",
-    "webpack": "^5.111.1",
-    "webpack-cli": "^7.2.3"
-  },
-  "dependencies": {
-    "gulp": "^5.0.1",
-    "roamjs-components": "^0.90.0"
+    "typescript-eslint": "^8.72.2",
+    "vitest": "^5.1.0",
+    "webpack": "^5.112.2",
+    "webpack-cli": "^7.3.1"
   }
 }

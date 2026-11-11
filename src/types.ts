@@ -5,3 +5,7 @@ export interface ExtensionAPI {
     set: (key: string, value: string) => void;
   };
 }
+/** Argument Roam Depot passes to an extension's `onload` (subset we use). */
+export interface OnloadArgs {
+  extensionAPI: ExtensionAPI;
+}

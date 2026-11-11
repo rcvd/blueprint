@@ -22,6 +22,10 @@ The theme respects your system preference by default. Use the top-bar toggle but
 - **Auto** (follows system preference)
 - **Dark** (force dark theme)
 - **Light** (force light theme)
+
+## Requirements
+
+blueprint uses the CSS `light-dark()` function for its colors. It needs a current browser engine: Chromium 123+ (the Roam desktop app, Chrome, Edge), Safari 17.5+ (including iOS/iPadOS 17.5+), or Firefox 120+. On older engines, parts of the theme stay uncolored.
  
 ## Enhancements
 
@@ -30,6 +34,10 @@ The theme respects your system preference by default. Use the top-bar toggle but
 - Enhanced readability and better layout for Roam's base components
 - Mobile enhancements
 - Popular Roam Depot plugins will be themed (work in progress)
+
+## What's New
+
+See the [changelog](https://github.com/rcvd/blueprint/blob/main/CHANGELOG.md).
 
 ## Feature Requests, Bugs, and Feedback
 

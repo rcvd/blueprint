@@ -10,6 +10,8 @@ import {
   TOGGLE_ID_PREFIX,
   CSS_CLASS_TOGGLE,
   CSS_CLASS_ICON,
+  CSS_CLASS_DARK,
+  CSS_CLASS_LIGHT,
   APPEARANCE_AUTO,
   APPEARANCE_DARK,
   APPEARANCE_LIGHT,
@@ -31,29 +33,34 @@ function createIconButton(icon: string) {
   return popoverButton;
 }
 
+/** Removes the forced-mode theme classes from `<html>`. */
+function clearAppearanceClasses() {
+  document.documentElement.classList.remove(CSS_CLASS_DARK, CSS_CLASS_LIGHT);
+}
+
 /**
  * Applies the given appearance mode to the DOM.
- * Removes any prior theme classes and sets the new mode's class
- * and toggle button icon.
+ * Removes any prior theme classes and sets the new mode's class.
+ * The toggle button icon is updated only if the button is mounted.
  */
 export function setAppearance(mode: string) {
-  const docEl = document.documentElement;
-  docEl.classList.remove("bp3-dark", "bp3-light");
+  clearAppearanceClasses();
+  let icon: string;
+  if (mode === APPEARANCE_AUTO) {
+    icon = ICON_CLEAN;
+  } else if (mode === APPEARANCE_DARK) {
+    icon = ICON_MOON;
+    document.documentElement.classList.add(CSS_CLASS_DARK);
+  } else {
+    icon = ICON_FLASH;
+    document.documentElement.classList.add(CSS_CLASS_LIGHT);
+  }
 
   const btn = document.querySelector(`.${CSS_CLASS_ICON}`);
   if (!btn) return;
 
   btn.classList.remove("bp3-icon-clean", "bp3-icon-moon", "bp3-icon-flash");
-
-  if (mode === APPEARANCE_AUTO) {
-    btn.classList.add("bp3-icon-clean");
-  } else if (mode === APPEARANCE_DARK) {
-    btn.classList.add("bp3-icon-moon");
-    docEl.classList.add("bp3-dark");
-  } else {
-    btn.classList.add("bp3-icon-flash");
-    docEl.classList.add("bp3-light");
-  }
+  btn.classList.add(`bp3-icon-${icon}`);
 }
 
 /**
@@ -121,9 +128,11 @@ export function createToggle(extensionAPI: ExtensionAPI) {
 }
 
 /**
- * Removes all dark/light mode toggle elements from the DOM.
+ * Removes all dark/light mode toggle elements from the DOM and the
+ * forced-mode theme classes from `<html>`.
  * Safe to call even if the toggle has already been removed.
  */
 export function destroyToggle() {
   document.querySelectorAll(`.${CSS_CLASS_TOGGLE}`).forEach((tog) => tog.remove());
+  clearAppearanceClasses();
 }
