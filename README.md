@@ -23,6 +23,17 @@ The theme respects your system preference by default. Use the top-bar toggle but
 - **Dark** (force dark theme)
 - **Light** (force light theme)
 
+## Themes
+
+Two color themes are included. Choose one in the extension's settings in Roam Depot:
+
+- **Theme:** Blueprint (the default) or Gruvbox.
+- **Gruvbox contrast:** hard, medium (the default) or soft. It sets the main background and only applies to Gruvbox.
+
+Both settings take effect at once, and the Auto, Dark and Light modes work the same for both themes.
+
+Gruvbox is based on the [Gruvbox color scheme](https://github.com/morhetz/gruvbox) by Pavel Pertsev, MIT licensed.
+
 ## Requirements
 
 blueprint uses the CSS `light-dark()` function for its colors. It needs a current browser engine: Chromium 123+ (the Roam desktop app, Chrome, Edge), Safari 17.5+ (including iOS/iPadOS 17.5+), or Firefox 120+. On older engines, parts of the theme stay uncolored.

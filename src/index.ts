@@ -1,32 +1,23 @@
 /**
  * Blueprint — Roam Research theme extension entry point.
  *
- * The compiled theme (`themes/blueprint.css`, produced by `npx gulp css`)
- * is bundled as a string by webpack and injected as a `<style>` element.
+ * The compiled themes (`themes/blueprint.css` and `themes/gruvbox.css`, produced by
+ * `npx gulp css`) are bundled as strings by webpack; the selected one is injected as
+ * a `<style>` element (see components/theme.ts).
  *
  * Exports `{ onload, onunload }` as a default module (Roam Depot convention).
  */
 import { createToggle, destroyToggle } from "./components/dm-toggle";
-import { SETTING_APPEARANCE, STYLE_ELEMENT_ID, APPEARANCE_AUTO } from "./constants";
+import { applyStoredTheme, createThemeSettings, removeTheme } from "./components/theme";
+import {
+  SETTING_APPEARANCE,
+  APPEARANCE_AUTO,
+  SETTING_THEME,
+  THEME_BLUEPRINT,
+  SETTING_GRUVBOX_CONTRAST,
+  CONTRAST_MEDIUM,
+} from "./constants";
 import type { ExtensionAPI, OnloadArgs } from "./types";
-import blueprintCss from "./themes/blueprint.css";
-
-/**
- * Injects the Blueprint CSS into the document.
- * Removes any previously injected style element first.
- */
-function loadSystem() {
-  const existingStyle = document.getElementById(STYLE_ELEMENT_ID);
-  if (existingStyle) {
-    existingStyle.remove();
-  }
-
-  const head = document.getElementsByTagName("head")[0];
-  const style = document.createElement("style");
-  style.id = STYLE_ELEMENT_ID;
-  style.textContent = blueprintCss;
-  head.appendChild(style);
-}
 
 /**
  * Reads a Roam setting, setting a default value if it doesn't exist.
@@ -45,27 +36,26 @@ function setSettingDefault(
 
 /**
  * Roam Depot onload hook.
- * Injects the theme CSS, initialises the appearance setting,
- * and mounts the dark/light mode toggle in the top bar.
+ * Initialises the settings, injects the selected theme, creates the settings
+ * panel and mounts the dark/light mode toggle in the top bar.
  */
 function onload({ extensionAPI }: OnloadArgs) {
-  loadSystem();
-
   setSettingDefault(extensionAPI, SETTING_APPEARANCE, APPEARANCE_AUTO);
+  setSettingDefault(extensionAPI, SETTING_THEME, THEME_BLUEPRINT);
+  setSettingDefault(extensionAPI, SETTING_GRUVBOX_CONTRAST, CONTRAST_MEDIUM);
 
+  applyStoredTheme(extensionAPI);
+  createThemeSettings(extensionAPI);
   createToggle(extensionAPI);
 }
 
 /**
  * Roam Depot onunload hook.
- * Removes the injected CSS and the dark/light mode toggle from the DOM.
+ * Removes the theme stylesheet, the contrast classes and the dark/light mode
+ * toggle from the DOM.
  */
 function onunload() {
-  const existingStyle = document.getElementById(STYLE_ELEMENT_ID);
-  if (existingStyle) {
-    existingStyle.remove();
-  }
-
+  removeTheme();
   destroyToggle();
 }
 

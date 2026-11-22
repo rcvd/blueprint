@@ -49,4 +49,12 @@ describe("compiled CSS is embedded unchanged", () => {
     expect(document.getElementById(STYLE_ELEMENT_ID)?.textContent).toBe(compiled);
     extension.onunload();
   });
+
+  it("onload injects the Gruvbox CSS exactly as compiled when Gruvbox is selected", () => {
+    const stored = new Map([["bp-theme", "Gruvbox"]]);
+    extension.onload({ extensionAPI: { settings: { get: (key) => stored.get(key) ?? null, set: (key, value) => void stored.set(key, value) } } });
+    const compiled = readFileSync(here("../src/themes/gruvbox.css"), "utf8");
+    expect(document.getElementById(STYLE_ELEMENT_ID)?.textContent).toBe(compiled);
+    extension.onunload();
+  });
 });
